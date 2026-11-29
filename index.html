@@ -32,8 +32,8 @@ nav.top button.on{color:#fff;border-bottom-color:var(--orange)}
 .sec{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:800;margin:26px 0 12px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 4px}
 .stat{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);border-top:4px solid var(--orange)}
-.stat:nth-child(2){border-top-color:var(--blue)}.stat:nth-child(3){border-top-color:#8A5FD0}.stat:nth-child(4){border-top-color:var(--good)}
-.stat b{display:block;font-size:30px;line-height:1.1;color:var(--navy)}
+.stat:nth-child(2){border-top-color:var(--blue)}.stat:nth-child(3){border-top-color:#14A38B}.stat:nth-child(4){border-top-color:var(--good)}
+.stat b{display:block;font-size:22px;line-height:1.1;color:var(--navy)}
 .stat .l{font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);font-weight:700}
 .stat .s{font-size:13px;color:var(--orange);font-weight:600}
 .legend{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 12px}
@@ -47,7 +47,7 @@ nav.top button.on{color:#fff;border-bottom-color:var(--orange)}
 .open{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--blue2);display:grid;place-items:center;font-weight:800;transition:.25s}
 .kc:hover .open{background:var(--blue);color:#fff;transform:rotate(45deg)}
 .nums{display:flex;align-items:flex-end;gap:12px;padding:6px 16px 0;flex-wrap:wrap}
-.a{font-size:38px;font-weight:800;line-height:1;color:var(--blue2)}
+.a{font-size:28px;font-weight:800;line-height:1;color:var(--blue2)}
 .bf{font-size:12px;color:var(--muted);line-height:1.35;padding-bottom:4px}.bf b{color:var(--ink)}
 .dd{margin-left:auto;font-weight:800;font-size:12.5px;background:#EEF4FE;border-radius:99px;padding:3px 10px}
 .good{color:var(--good)}.bad{color:var(--bad)}
@@ -71,7 +71,7 @@ nav.top button.on{color:#fff;border-bottom-color:var(--orange)}
 .bp h5{margin:0 0 8px;font-size:11.5px;letter-spacing:1px;text-transform:uppercase}.bp.b h5{color:var(--bad)}.bp.a2 h5{color:var(--good)}
 .bp .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px}.bp .r:last-child{border:0}.bp .r b{font-size:15px}.bp.b .r b{color:var(--bad)}.bp.a2 .r b{color:var(--good)}
 .mid{background:var(--navy);color:#fff;border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.mid .ar{font-size:28px}.mid b{font-size:20px;color:#FFB48A}.mid small{color:#B9C7E0}
+.mid .ar{font-size:22px}.mid b{font-size:16px;color:#FFB48A}.mid small{color:#B9C7E0}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .tr{background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);text-align:center}.tr b{font-size:24px;color:var(--navy)}.tr b span{color:var(--blue)}.tr small{display:block;color:var(--muted)}
 .kins{display:grid;gap:10px}.ki{background:var(--card);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);border-left:4px solid var(--good)}.ki b{color:var(--navy)}
@@ -104,7 +104,7 @@ table.t td{padding:9px 11px;border-bottom:1px solid var(--rule)}table.t tr:nth-c
 .mh{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--navy);color:#fff}
 .mh .st{font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#B9C7E0}.mh .sp{flex:1}
 .mh .x{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}.mh .x:hover{background:var(--orange)}
-.mb{padding:20px 26px 6px}.mb h2{font-size:30px;line-height:1.15;color:var(--navy);margin:4px 0 10px}
+.mb{padding:20px 26px 6px}.mb h2{font-size:24px;line-height:1.15;color:var(--navy);margin:4px 0 10px}
 .crumb{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);font-weight:800}
 .lead{font-size:15.5px;max-width:860px;margin:0 0 14px}.lead b{color:var(--blue2)}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -139,9 +139,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px
 'use strict';
 if(!window.DATA||!window.DATA.before||!window.SESS){var nc=document.getElementById('nochart');nc.style.display='block';nc.textContent='The data files did not load. Refresh the page (Ctrl+Shift+R, or Cmd+Shift+R on Mac) and make sure summary.js and sessions.js were uploaded.';return}
 var D=window.DATA,B=D.before,A=D.after,MONTHS=D.months;
-var LOCS=['LOC01','LOC02','LOC03'],LL=['Location 1','Location 2','Location 3'],CLS=['Spin','HIIT','Strength','Pilates','Yoga','Zumba'];
-var CB='#F2A33A',CA='#2F6FDB',ORG='#E0533D';
-if(typeof Chart!=='undefined'){Chart.defaults.color='#5E6E8A';Chart.defaults.font.family='Inter,"Segoe UI",Arial,sans-serif';Chart.defaults.borderColor='#E6ECF5';Chart.defaults.animation={duration:900,easing:'easeOutQuart'}}
+var LOCS=['LOC01','LOC02','LOC03'],LL=['Downtown','Central West End','Clayton'],CLS=['Spin','HIIT','Strength','Pilates','Yoga','Zumba'];
+var CB='#F2A33A',CA='#2F6FDB',CT='#14A38B',ORG=CB;
+if(typeof Chart!=='undefined'){Chart.defaults.color='#5E6E8A';Chart.defaults.font.family='Inter,"Segoe UI",Arial,sans-serif';Chart.defaults.borderColor='#E6ECF5';Chart.defaults.animation={duration:900,easing:'easeOutQuart'};Chart.defaults.datasets.bar.maxBarThickness=34;Chart.defaults.datasets.bar.categoryPercentage=.7;Chart.defaults.datasets.bar.barPercentage=.8}
 /* ---------- session-level data ---------- */
 var C={id:0,date:1,loc:2,ins:3,cls:4,cap:5,peak:6,book:7,att:8,den:9,churn:10,err:11,rev:12,cost:13,profit:14,rating:15};
 var S={before:window.SESS.before,after:window.SESS.after};
@@ -239,7 +239,7 @@ function pAnalysis(){
  var sp=F.spin,yo=F.yoga;
  return '<div class="callout"><b class="h">What the data shows:</b> the deeper we look at the baseline, the clearer the pattern. Seats go empty off-peak, members are turned away while rooms are not full, record errors drag ratings down, and the fullest class is not the most profitable one. These charts use the baseline (before) data only.</div>'+
  '<div class="sec">Seats and demand</div><div class="cards2">'+
- cc('an1','Utilization: peak vs off-peak by location','% of seats filled','Peak is already close to full. Off-peak is where seats go empty, and Location 3 has the most.')+
+ cc('an1','Utilization: peak vs off-peak by location','% of seats filled','Peak is already close to full. Off-peak is where seats go empty, and Clayton has the most.')+
  cc('an2','Demand by month: visits and utilization','Attendance (bars) and % of seats filled (line)','Demand surges in January and fades through June: the New Year effect. Utilization follows demand.')+'</div>'+
  '<div class="sec">Demand turned away</div><div class="cards2">'+
  cc('an3','Turned-away requests by how full the room was','Sessions grouped by fill rate','Requests are refused even in rooms with plenty of empty seats: location-locked memberships, not full classes.')+
@@ -255,12 +255,12 @@ function pAnalysis(){
  cc('an10','Churn-risk share by location','% of attendees','Similar across locations, so the fix has to be chain-wide, not local.')+'</div>'}
 function dAnalysis(){var f1=function(v){return v.toLocaleString('en-US')};
  var bp=LOCS.map(function(l){return B.byLocPeak[l]['1'].util}),bo2=LOCS.map(function(l){return B.byLocPeak[l]['0'].util});
- mk('an1',{type:'bar',data:{labels:LL,datasets:[{label:'Peak hours',data:bp,backgroundColor:'#5B8DEF',borderRadius:4},{label:'Off-peak hours',data:bo2,backgroundColor:ORG,borderRadius:4}]},options:{fmt:pct,responsive:true,maintainAspectRatio:false,layout:{padding:{top:16}},plugins:{legend:{display:true,position:'bottom'}},scales:scl({min:0,max:100})}});
- mk('an2',{type:'bar',data:{labels:MONTHS,datasets:[{type:'bar',label:'Attendance',data:marr(B,'attendance'),backgroundColor:'#C9D8F2',borderRadius:4,yAxisID:'y',order:2},{type:'line',label:'Utilization %',data:marr(B,'util'),borderColor:ORG,backgroundColor:ORG,tension:.3,pointRadius:4,yAxisID:'y1',order:1}]},options:{vals:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#E6ECF5'},title:{display:true,text:'Attendance'}},y1:{position:'right',min:40,max:90,grid:{display:false},title:{display:true,text:'Utilization %'}},x:{grid:{display:false}}}}});
+ mk('an1',{type:'bar',data:{labels:LL,datasets:[{label:'Peak hours',data:bp,backgroundColor:CA,borderRadius:4},{label:'Off-peak hours',data:bo2,backgroundColor:ORG,borderRadius:4}]},options:{fmt:pct,responsive:true,maintainAspectRatio:false,layout:{padding:{top:16}},plugins:{legend:{display:true,position:'bottom'}},scales:scl({min:0,max:100})}});
+ mk('an2',{type:'bar',data:{labels:MONTHS,datasets:[{type:'bar',label:'Attendance',data:marr(B,'attendance'),backgroundColor:CA,borderRadius:4,yAxisID:'y',order:2},{type:'line',label:'Utilization %',data:marr(B,'util'),borderColor:ORG,backgroundColor:ORG,tension:.3,pointRadius:4,yAxisID:'y1',order:1}]},options:{vals:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#E6ECF5'},title:{display:true,text:'Attendance'}},y1:{position:'right',min:40,max:90,grid:{display:false},title:{display:true,text:'Utilization %'}},x:{grid:{display:false}}}}});
  var edges=[0,50,60,70,80,90],lab=['Under 50%','50-59%','60-69%','70-79%','80-89%','90%+'],bb=bin(S.before,fill,edges);
  mk('an3',{type:'bar',data:{labels:lab,datasets:[{label:'Requests turned away',data:bb.map(function(q){return sum(q,'den')}),backgroundColor:ORG,borderRadius:4}]},options:{fmt:f1,responsive:true,maintainAspectRatio:false,layout:{padding:{top:16}},plugins:{legend:{display:false}},scales:scl({yt:'Turned-away requests',xt:'Room fill rate'})}});
- mk('an4',{type:'bar',data:{labels:MONTHS,datasets:LOCS.map(function(l,i){return{label:LL[i],data:[1,2,3,4,5,6].map(function(m){return sum(flt(S.before,function(r){return r[C.loc]===l&&month(r)===m}),'den')}),backgroundColor:['#5B8DEF','#8A5FD0','#14A38B'][i],borderRadius:3}})},options:{vals:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'}},scales:scl({})}});
- mk('an5',{type:'bar',data:{labels:CLS,datasets:[{type:'bar',label:'Utilization %',data:CLS.map(function(c){return clsStat(S.before,c).util}),backgroundColor:'#C9D8F2',borderRadius:4,yAxisID:'y',order:2},{type:'line',label:'Profit per session ($)',data:CLS.map(function(c){return clsStat(S.before,c).pps}),borderColor:ORG,backgroundColor:ORG,pointRadius:5,tension:.2,yAxisID:'y1',order:1}]},options:{vals:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'}},scales:{y:{min:0,max:100,grid:{color:'#E6ECF5'},title:{display:true,text:'Utilization %'}},y1:{position:'right',beginAtZero:true,grid:{display:false},title:{display:true,text:'$ per session'}},x:{grid:{display:false}}}}});
+ mk('an4',{type:'bar',data:{labels:MONTHS,datasets:LOCS.map(function(l,i){return{label:LL[i],data:[1,2,3,4,5,6].map(function(m){return sum(flt(S.before,function(r){return r[C.loc]===l&&month(r)===m}),'den')}),backgroundColor:['#2F6FDB','#F2A33A','#14A38B'][i],borderRadius:3}})},options:{vals:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'}},scales:scl({})}});
+ mk('an5',{type:'bar',data:{labels:CLS,datasets:[{type:'bar',label:'Utilization %',data:CLS.map(function(c){return clsStat(S.before,c).util}),backgroundColor:CA,borderRadius:4,yAxisID:'y',order:2},{type:'line',label:'Profit per session ($)',data:CLS.map(function(c){return clsStat(S.before,c).pps}),borderColor:ORG,backgroundColor:ORG,pointRadius:5,tension:.2,yAxisID:'y1',order:1}]},options:{vals:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom'}},scales:{y:{min:0,max:100,grid:{color:'#E6ECF5'},title:{display:true,text:'Utilization %'}},y1:{position:'right',beginAtZero:true,grid:{display:false},title:{display:true,text:'$ per session'}},x:{grid:{display:false}}}}});
  mk('an6',barCfg(CLS,carr(B,'margin'),null,pct,{}));
  mk('an7',barCfg(LL,F.errRate,null,pct,{}));
  mk('an8',barCfg(['No record error','Record error'],[F.rN,F.rE],null,function(v){return v.toFixed(2)},{min:3.5,max:5}));
@@ -342,7 +342,7 @@ function bindExplorer(){
 var instStats=null;
 function pDeep(){
  return '<div class="callout"><b class="h">The utilization variable is the key to this entire analysis.</b> Utilization is Attendance divided by Class_Capacity: how full a room was. It decides how much revenue a session earns against a cost that barely moves, so it explains empty off-peak seats, losing sessions and the Spin paradox. The charts below make the relationship hard to ignore.</div>'+
- '<div class="insg" style="margin-bottom:6px"><div class="ins" style="border-left-color:var(--good)"><h4>Peak hours: about '+pct(B.byPeak['1'].util,0)+' full</h4><p>Peak classes are nearly full. There is little room to grow, and members who want a peak seat at another location get turned away.</p></div><div class="ins" style="border-left-color:var(--orange)"><h4>Off-peak: about '+pct(B.overall.off,0)+' full</h4><p>Roughly half the seats are empty, and '+pct(F.offLoss,0)+' of off-peak sessions lose money. This is where the platform has most to gain.</p></div><div class="ins" style="border-left-color:#8A5FD0"><h4>Spin: '+pct(F.spin.util,0)+' full, '+usd(F.spin.pps)+' a session</h4><p>Full rooms alone do not guarantee profit. Spin is the fullest class and the least profitable, because of its small room and its cost.</p></div></div>'+
+ '<div class="insg" style="margin-bottom:6px"><div class="ins" style="border-left-color:var(--good)"><h4>Peak hours: about '+pct(B.byPeak['1'].util,0)+' full</h4><p>Peak classes are nearly full. There is little room to grow, and members who want a peak seat at another location get turned away.</p></div><div class="ins" style="border-left-color:var(--orange)"><h4>Off-peak: about '+pct(B.overall.off,0)+' full</h4><p>Roughly half the seats are empty, and '+pct(F.offLoss,0)+' of off-peak sessions lose money. This is where the platform has most to gain.</p></div><div class="ins" style="border-left-color:#14A38B"><h4>Spin: '+pct(F.spin.util,0)+' full, '+usd(F.spin.pps)+' a session</h4><p>Full rooms alone do not guarantee profit. Spin is the fullest class and the least profitable, because of its small room and its cost.</p></div></div>'+
  '<div class="sec">Fill rate distribution and profit</div><div class="cards2">'+
  cc('dp1','Distribution of sessions by fill rate','Number of sessions, before vs after','Most sessions sit between 50% and 90% full. After the platform the distribution shifts to the right.')+
  cc('dp2','Average profit per session by fill rate','Baseline sessions grouped by fill rate','Profit rises with every step up in fill rate: a dose-response. Under 50% full, sessions lose money on average.')+'</div>'+
@@ -373,7 +373,7 @@ function dDeep(){
 function fig(id,cap,sub,note){return '<div class="fig"><div class="cap">'+cap+' <span>'+(sub||'')+'</span></div><div class="body">'+box(id)+'</div>'+(note?'<div class="note">'+note+'</div>':'')+'</div>'}
 var CH={
  ch1:{nav:'Seat utilization',n:'Chapter 1',t:'Fuller classes, same schedule',draw:function(){mk('c1p',barCfg(['Peak hours','Off-peak hours'],[B.byPeak['1'].util,B.byPeak['0'].util],[A.byPeak['1'].util,A.byPeak['0'].util],pct,{min:0,max:100}));mk('c1o',barCfg(LL,LOCS.map(function(l){return B.byLocPeak[l]['0'].util}),LOCS.map(function(l){return A.byLocPeak[l]['0'].util}),pct,{min:0,max:100}));mk('c1a',barCfg(LL,arr(B,'util'),arr(A,'util'),pct,{min:0,max:100}));mk('c1b',lineCfg(MONTHS,marr(B,'util'),marr(A,'util'),pct,{min:40}))},
-  html:function(){return '<p class="lead"><b>Seat utilization rate</b> = attendance divided by class capacity. We split it into peak and off-peak hours to see which timings have room. Overall it rises from <b>'+pct(B.overall.util)+'</b> to <b>'+pct(A.overall.util)+'</b> with no new classes.</p>'+LEG+'<div class="figs">'+fig('c1p','Utilization: peak vs off-peak hours','% of seats filled','Peak classes are already close to full. Off-peak is where seats sit empty.')+fig('c1o','Off-peak utilization by location','% of seats filled','Location 3 has the most empty off-peak seats.')+fig('c1a','Utilization by location','% of seats filled',null)+fig('c1b','Utilization by month','% of seats filled','The January surge and fade pattern stays; the gap between lines is the platform effect.')+'</div>'+
+  html:function(){return '<p class="lead"><b>Seat utilization rate</b> = attendance divided by class capacity. We split it into peak and off-peak hours to see which timings have room. Overall it rises from <b>'+pct(B.overall.util)+'</b> to <b>'+pct(A.overall.util)+'</b> with no new classes.</p>'+LEG+'<div class="figs">'+fig('c1p','Utilization: peak vs off-peak hours','% of seats filled','Peak classes are already close to full. Off-peak is where seats sit empty.')+fig('c1o','Off-peak utilization by location','% of seats filled','Clayton has the most empty off-peak seats.')+fig('c1a','Utilization by location','% of seats filled',null)+fig('c1b','Utilization by month','% of seats filled','The January surge and fade pattern stays; the gap between lines is the platform effect.')+'</div>'+
   '<div class="finding"><b>Peak is '+pct(B.byPeak['1'].util)+' full, off-peak only '+pct(B.byPeak['0'].util)+'.</b> After: peak '+pct(A.byPeak['1'].util)+', off-peak '+pct(A.byPeak['0'].util)+' (+'+(A.overall.util-B.overall.util).toFixed(1)+' points overall).<small>Insight: '+pct(F.offLoss,0)+' of off-peak sessions lost money before; '+pct(F.offLossA,0)+' do after. Offer off-peak slots to members who were turned away elsewhere.</small></div>'}},
  ch2:{nav:'Cross-location access',n:'Chapter 2',t:'Fewer members turned away',draw:function(){mk('c2a',barCfg(LL,arr(B,'denied'),arr(A,'denied'),num));mk('c2b',lineCfg(MONTHS,marr(B,'denied'),marr(A,'denied'),num))},
   html:function(){return '<p class="lead">Before, memberships were location-locked: <b>'+num(B.overall.denied)+'</b> requests were turned away while seats sat empty. With one shared membership, <b>'+num(A.crossBooked)+'</b> of them become bookings, limited by seats left.</p>'+LEG+'<div class="figs">'+fig('c2a','Requests turned away by location','count',null)+fig('c2b','Turned away by month','count',null)+'</div>'+
@@ -400,6 +400,10 @@ function openView(id,card){var i=ORDER.indexOf(id);if(i<0)return;cur=id;var v=CH
 function closeView(){var bg=document.getElementById('mbg'),m=document.getElementById('modal');if(!bg.classList.contains('on'))return;m.classList.add('out');openGen++;
  closeT=setTimeout(function(){bg.classList.remove('on');document.body.classList.remove('lock');m.className='modal';m.innerHTML='';Object.keys(charts).forEach(function(k){if(/^c\d/.test(k)){charts[k].destroy();delete charts[k]}});cur=null},190)}
 
+
+/* keep every chart sized to its box, so nothing needs a manual refresh */
+function fitAll(){Object.keys(charts).forEach(function(id){var el=document.getElementById(id),ch=charts[id];if(!el||!ch||!el.parentNode)return;var w=el.parentNode.clientWidth,h=el.parentNode.clientHeight;if(!w||!h)return;if(Math.abs(el.width-w)>1||Math.abs(el.height-h)>1){el.style.width=w+'px';el.style.height=h+'px';try{ch.resize(w,h)}catch(x){}}})}
+function redrawTab(){var t=TABS.filter(function(x){return x[0]===curTab})[0];if(t&&t[0]!=='explorer')try{t[3]()}catch(x){}}
 /* ================= TABS ================= */
 var TABS=[['overview','Overview',pOverview,dOverview],['analysis','Analysis',pAnalysis,dAnalysis],['ba','Before vs After',pBA,dBA],['explorer','Data Explorer',pExplorer,function(){dExplorer()}],['deep','Utilization Deep Dive',pDeep,dDeep]];
 var built={};
@@ -408,7 +412,7 @@ function showTab(id){var t=TABS.filter(function(x){return x[0]===id})[0]||TABS[0
  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===id)});
  if(!built[id]){document.getElementById('p-'+id).innerHTML=t[2]();built[id]=1;if(id==='explorer')bindExplorer()}
  try{t[3]()}catch(x){var pg=document.getElementById('p-'+id),n=document.createElement('div');n.className='warn';n.textContent='A chart could not be drawn: '+x.message+'. Please refresh with Ctrl+Shift+R.';pg.insertBefore(n,pg.firstChild);if(window.console)console.error(x)}
- curTab=id;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo(0,0)}
+ curTab=id;requestAnimationFrame(function(){requestAnimationFrame(fitAll)});[120,450,1200].forEach(function(ms){setTimeout(fitAll,ms)});if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);window.scrollTo(0,0)}
 function init(){
  var nav=document.getElementById('tabs');TABS.forEach(function(t){var b=document.createElement('button');b.setAttribute('data-tab',t[0]);b.textContent=t[1];nav.appendChild(b)});
  document.addEventListener('click',function(e){
@@ -420,6 +424,7 @@ function init(){
  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeView();if(cur&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){var j=ORDER.indexOf(cur)+(e.key==='ArrowRight'?1:-1);if(j>=0&&j<ORDER.length)openView(ORDER[j])}});
  var rz=null;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var t=TABS.filter(function(x){return x[0]===curTab})[0];if(t&&t[0]!=='explorer')try{t[3]()}catch(x){}if(cur&&CH[cur])try{CH[cur].draw()}catch(x){}},250)});
  window.addEventListener('hashchange',function(){showTab(location.hash.slice(1))});
+ window.addEventListener('load',function(){redrawTab();fitAll()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fitAll()});if(window.ResizeObserver)new ResizeObserver(function(){fitAll()}).observe(document.body);
  if(typeof Chart==='undefined')document.getElementById('nochart').style.display='block';
  showTab(location.hash.slice(1)||'overview')}
 init();
