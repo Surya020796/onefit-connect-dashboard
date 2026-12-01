@@ -117,6 +117,20 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px
 #nochart{display:none;background:#FFF3CD;color:#5c4400;padding:10px 24px;font-size:14px}
 @media(max-width:1000px){.ovg,.insg{grid-template-columns:repeat(2,1fr)}.stats,.flow{grid-template-columns:repeat(2,1fr)}.ba{grid-template-columns:1fr}.cards2{grid-template-columns:1fr}.miniK{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.ovg,.insg,.stats,.flow,.trio,.figs{grid-template-columns:1fr}.page{padding:16px 14px 50px}.banner{padding:20px}.miniK{grid-template-columns:repeat(2,1fr)}}
+
+/* light theme overrides: no dark blocks */
+nav.top{background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 1px 6px rgba(18,40,76,.06)}
+nav.top .brand{color:var(--navy)}nav.top .brand span{color:var(--blue)}
+nav.top button{color:var(--muted)}nav.top button:hover{color:var(--blue)}nav.top button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.banner{background:linear-gradient(135deg,#EAF1FD,#F7FAFF 70%,#FFFFFF);color:var(--ink);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.banner h1,.banner h2{color:var(--navy)}.banner h1 em,.banner h2 em{color:var(--blue)}
+.banner p{color:#3a4a66}
+.badge{background:#fff;border:1px solid var(--rule);color:var(--muted)}
+.mid{background:var(--sky);color:var(--navy);border:1px solid #C9D8F2}.mid b{color:var(--blue2)}.mid small{color:var(--muted)}
+table.t th{background:var(--sky);color:var(--navy)}
+.mh{background:#fff;color:var(--navy);border-bottom:1px solid var(--rule)}.mh .st{color:var(--muted)}
+.mh .x{background:var(--sky);color:var(--navy)}.mh .x:hover{background:var(--blue);color:#fff}
+.dl a:hover{background:var(--blue);border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -177,6 +191,11 @@ var withE=flt(S.before,function(r){return r[C.err]!=='No Error'}),noE=flt(S.befo
 F.rE=mean(withE.map(function(r){return r[C.rating]}));F.rN=mean(noE.map(function(r){return r[C.rating]}));
 F.accB=noE.length/S.before.length*100;F.accA=flt(S.after,function(r){return r[C.err]==='No Error'}).length/S.after.length*100;
 function clsStat(rows,c){var q=flt(rows,function(r){return r[C.cls]===c});return{util:util(q),pps:sum(q,'profit')/q.length,margin:margin(q)}}
+F.errTypes=['Attendance Mismatch','Missing Sign-In','Duplicate Booking','Wrong Class Listed','Overwritten Entry'].map(function(t){return[t,flt(S.before,function(r){return r[C.err]===t}).length,flt(S.after,function(r){return r[C.err]===t}).length]});
+F.errN=withE.length;F.errNA=flt(S.after,function(r){return r[C.err]!=='No Error'}).length;
+var DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];function dow(r){return (new Date(r[C.date]+'T12:00:00').getDay()+6)%7}
+F.dowUtil=DOW.map(function(d,i){return util(flt(S.before,function(r){return dow(r)===i}))});
+F.dowDen=DOW.map(function(d,i){return sum(flt(S.before,function(r){return dow(r)===i}),'den')});
 F.spin=clsStat(S.before,'Spin');F.yoga=clsStat(S.before,'Yoga');
 
 /* ---------- chart helpers ---------- */
@@ -218,14 +237,20 @@ function kpiInsights(){var I=[
  ['KPI 5 &middot; Member rating','Errors cost ratings','A session with a record error is rated '+F.rE.toFixed(2)+' against '+F.rN.toFixed(2)+' without one. Preventing errors lifts the chain average from '+B.overall.rating.toFixed(2)+' to '+A.overall.rating.toFixed(2)+'.'],
  ['KPI 6 &middot; Profit margin','Profit follows attendance','Margin rises from '+pct(B.overall.margin)+' to '+pct(A.overall.margin)+' after paying '+usd(D.assumptions.PLATFORM_COST_TOTAL)+' for the platform. Total profit moves from '+usd(B.overall.profit)+' to '+usd(A.overall.profit)+'.']];
  return I.map(function(x){return '<div class="ins"><div class="k">'+x[0]+'</div><h4>'+x[1]+'</h4><p>'+x[2]+'</p></div>'}).join('')}
+function defTable(){return '<table class="t"><tr><th>Measure</th><th>What it means</th><th>How it is calculated</th><th>Period</th></tr>'+
+ '<tr><td><b>Record error</b></td><td>A class session whose record is wrong. Five types: Attendance Mismatch (log differs from who was there), Missing Sign-In (an attendee was not logged), Duplicate Booking (the same booking entered twice), Wrong Class Listed and Overwritten Entry (a record changed by mistake).</td><td>Error rate = sessions with a record error / all sessions. Baseline: '+num(F.errN)+' / '+num(S.before.length)+' = '+pct(B.overall.err)+'. Record accuracy = 100% minus the error rate ('+pct(F.accB)+' before, '+pct(F.accA)+' after).</td><td>All 2,700 sessions, Jan to Jun 2026</td></tr>'+
+ '<tr><td><b>Cross-location request turned away</b></td><td>A member asked to book a class at a location other than their home location and was refused because the membership is location-locked.</td><td>Sum of the Cross_Location_Denied count over all sessions. Baseline: '+num(B.overall.denied)+' requests. After: '+num(A.overall.denied)+' (60% would book if a seat is free).</td><td>Six months, 1 Jan to 30 Jun 2026; charts show it by month</td></tr>'+
+ '<tr><td><b>Seat utilization</b></td><td>Share of available seats that were filled.</td><td>Attendance / class capacity, summed over sessions. Off-peak uses only off-peak sessions.</td><td>Six months</td></tr>'+
+ '<tr><td><b>Churn-risk share</b></td><td>Share of attendees showing early warning signs of leaving.</td><td>Churn-risk attendees / attendance.</td><td>Six months, by month in charts</td></tr>'+
+ '<tr><td><b>Profit margin</b></td><td>How much of revenue is left after class costs (and platform cost in the after data).</td><td>Total profit / total revenue.</td><td>Six months</td></tr></table>'}
 function pOverview(){
  return '<div class="banner"><h1>The Fitness Chain: <em>Booking, Attendance &amp; Churn</em> Analytics</h1><p>This dashboard tells the story of how three locations that cannot see each other leave seats empty, turn members away and lose people quietly. Every chart is evidence. Every number points to the same root cause: three disconnected tools. Then it shows what one shared platform, OneFit Connect, would change.</p>'+
  '<div class="badges"><span class="badge">2,700 Sessions</span><span class="badge">Jan to Jun 2026</span><span class="badge">3 Locations</span><span class="badge">6 Class types</span><span class="badge">Team 4 &middot; SLU</span></div></div>'+
- '<div class="stats"><div class="stat"><b>'+num(B.overall.denied)+'</b><div class="l">Requests turned away</div><div class="s">'+pct(F.denEmpty,0)+' in rooms with empty seats</div></div><div class="stat"><b>'+pct(B.overall.off)+'</b><div class="l">Off-peak seats filled</div><div class="s">Peak is '+pct(B.byPeak['1'].util)+'</div></div><div class="stat"><b>'+pct(B.overall.err)+'</b><div class="l">Sessions with a record error</div><div class="s">Rated '+F.rE.toFixed(2)+' vs '+F.rN.toFixed(2)+'</div></div><div class="stat"><b>'+pct(B.overall.churn)+'</b><div class="l">Churn-risk share</div><div class="s">Climbs every month</div></div></div>'+
+ '<div class="stats"><div class="stat"><b>'+num(B.overall.denied)+'</b><div class="l">Requests turned away</div><div class="s">'+pct(F.denEmpty,0)+' in rooms with empty seats</div></div><div class="stat"><b>'+pct(B.overall.off)+'</b><div class="l">Off-peak seats filled</div><div class="s">Peak is '+pct(B.byPeak['1'].util)+'</div></div><div class="stat"><b>'+pct(B.overall.err)+'</b><div class="l">Sessions with a record error</div><div class="s">'+num(F.errN)+' of '+num(S.before.length)+' sessions. Rated '+F.rE.toFixed(2)+' vs '+F.rN.toFixed(2)+'</div></div><div class="stat"><b>'+pct(B.overall.churn)+'</b><div class="l">Churn-risk share</div><div class="s">Climbs every month</div></div></div>'+
  '<div class="sec">Before vs after: six KPIs (click any card for the full story)</div>'+LEG+'<div class="ovg">'+kpiCards()+'</div>'+
  '<div class="sec">What each KPI tells us</div><div class="insg">'+kpiInsights()+'</div>'+
  '<div class="callout blue" style="margin-top:22px"><b class="h">The story in one line:</b> the same demand, better handled. Attendance rises by '+num(A.overall.attendance-B.overall.attendance)+' visits, off-peak utilization rises from '+pct(B.overall.off)+' to '+pct(A.overall.off)+', and churn-risk share falls from '+pct(B.overall.churn)+' to '+pct(A.overall.churn)+'. Profit margin includes the '+usd(D.assumptions.PLATFORM_COST_TOTAL)+' platform cost over six months.</div>'+
- '<div class="warn"><b>Read this first:</b> the "after" data is a rule-based projection built from stated assumptions (see the Before vs After tab), not a measured result.</div>'}
+ '<div class="sec">How the numbers are defined</div>'+defTable()+'<div class="warn"><b>Read this first:</b> the "after" data is a rule-based projection built from stated assumptions (see the Before vs After tab), not a measured result.</div>'}
 function dOverview(){var f1=function(v){return v.toLocaleString('en-US')},f2=function(v){return v.toFixed(2)};
  mk('ov_off',barCfg(LL,LOCS.map(function(l){return B.byLocPeak[l]['0'].util}),LOCS.map(function(l){return A.byLocPeak[l]['0'].util}),pct,{min:0,max:100}));
  mk('ov_util',lineCfg(MONTHS,marr(B,'util'),marr(A,'util'),pct,{min:40}));
@@ -242,14 +267,20 @@ function pAnalysis(){
  cc('an1','Utilization: peak vs off-peak by location','% of seats filled','Peak is already close to full. Off-peak is where seats go empty, and Clayton has the most.')+
  cc('an2','Demand by month: visits and utilization','Attendance (bars) and % of seats filled (line)','Demand surges in January and fades through June: the New Year effect. Utilization follows demand.')+'</div>'+
  '<div class="sec">Demand turned away</div><div class="cards2">'+
- cc('an3','Turned-away requests by how full the room was','Sessions grouped by fill rate','Requests are refused even in rooms with plenty of empty seats: location-locked memberships, not full classes.')+
- cc('an4','Turned-away requests by location and month','Count of denied cross-location requests','Every location loses members each month, and the pattern follows the January surge.')+'</div>'+
+ cc('an3','Turned-away requests by how full the room was','Requests turned away Jan to Jun 2026, grouped by fill rate of the session','Requests are refused even in rooms with plenty of empty seats: location-locked memberships, not full classes.')+
+ cc('an4','Turned-away requests by location and month','Count of denied cross-location requests, by month, Jan to Jun 2026','Every location loses members each month, and the pattern follows the January surge.')+'</div>'+
  '<div class="sec">The surprise: the fullest class is not the most profitable</div><div class="cards2">'+
  cc('an5','Utilization vs profit per session by class type','Bars: % of seats filled. Line: average profit per session ($)','Spin is the fullest class ('+pct(sp.util)+') but earns only '+usd(sp.pps)+' a session. Yoga fills '+pct(yo.util)+' and earns '+usd(yo.pps)+'.')+
  cc('an6','Profit margin by class type','% of revenue','Small 20-seat Spin rooms cannot pay for themselves even when full. Filling seats helps, but class economics matter too.')+'</div>'+
  '<div class="sec">Record errors and ratings</div><div class="cards2">'+
- cc('an7','Share of sessions with a record error, by location','% of sessions','Error rates rise with how manual the location\'s tool is: '+pct(F.errRate[0])+', '+pct(F.errRate[1])+' and '+pct(F.errRate[2])+'.')+
- cc('an8','Average rating: sessions with vs without a record error','1 to 5 scale, axis starts at 3.5','A record error costs about '+(F.rN-F.rE).toFixed(2)+' rating points on that session.')+'</div>'+
+ cc('an7','Share of sessions with a record error, by location','Record error = a session whose attendance record is wrong. Rate = sessions with an error / all sessions','Error rates rise with how manual the location\'s tool is: '+pct(F.errRate[0])+', '+pct(F.errRate[1])+' and '+pct(F.errRate[2])+'.')+
+ cc('an8','Average rating: sessions with vs without a record error','1 to 5 scale, axis starts at 3.5; error = any of the five record error types','A record error costs about '+(F.rN-F.rE).toFixed(2)+' rating points on that session.')+'</div>'+
+ '<div class="sec">Record errors in detail</div><div class="cards2">'+
+ cc('an11','Which record errors happen','Number of sessions by error type, Jan to Jun 2026','Attendance mismatches and missing sign-ins are the most common. All five types come from manual, separate tools.')+
+ cc('an12','Record errors by month','Sessions with a record error, Jan to Jun 2026','Errors happen every month at a steady rate, because the cause is the manual process, not a busy season.')+'</div>'+
+ '<div class="sec">When and where demand is turned away</div><div class="cards2">'+
+ cc('an13','Seat utilization by day of the week','% of seats filled, Jan to Jun 2026','Sunday is the quietest day. One fixed schedule leaves the most seats empty there.')+
+ cc('an14','Turned-away requests by class type','Requests turned away, Jan to Jun 2026','Members are refused across every class type, so the fix is a chain-wide membership, not one class.')+'</div>'+
  '<div class="sec">Member churn</div><div class="cards2">'+
  cc('an9','Churn-risk share of attendees by month','% of attendees','Risk climbs every month after the January surge, and no single location can see it.')+
  cc('an10','Churn-risk share by location','% of attendees','Similar across locations, so the fix has to be chain-wide, not local.')+'</div>'}
@@ -264,6 +295,10 @@ function dAnalysis(){var f1=function(v){return v.toLocaleString('en-US')};
  mk('an6',barCfg(CLS,carr(B,'margin'),null,pct,{}));
  mk('an7',barCfg(LL,F.errRate,null,pct,{}));
  mk('an8',barCfg(['No record error','Record error'],[F.rN,F.rE],null,function(v){return v.toFixed(2)},{min:3.5,max:5}));
+ mk('an11',barCfg(F.errTypes.map(function(e){return e[0]}),F.errTypes.map(function(e){return e[1]}),null,num,{}));
+ mk('an12',lineCfg(MONTHS,[1,2,3,4,5,6].map(function(m){return flt(S.before,function(r){return month(r)===m&&r[C.err]!=='No Error'}).length}),null,num,{min:0}));
+ mk('an13',barCfg(DOW,F.dowUtil,null,pct,{min:0,max:100}));
+ mk('an14',barCfg(CLS,CLS.map(function(c){return sum(flt(S.before,function(r){return r[C.cls]===c}),'den')}),null,num,{}));
  mk('an9',lineCfg(MONTHS,marr(B,'churn'),null,pct,{min:0}));
  mk('an10',barCfg(LL,arr(B,'churn'),null,pct,{min:0}))}
 
@@ -376,7 +411,7 @@ var CH={
   html:function(){return '<p class="lead"><b>Seat utilization rate</b> = attendance divided by class capacity. We split it into peak and off-peak hours to see which timings have room. Overall it rises from <b>'+pct(B.overall.util)+'</b> to <b>'+pct(A.overall.util)+'</b> with no new classes.</p>'+LEG+'<div class="figs">'+fig('c1p','Utilization: peak vs off-peak hours','% of seats filled','Peak classes are already close to full. Off-peak is where seats sit empty.')+fig('c1o','Off-peak utilization by location','% of seats filled','Clayton has the most empty off-peak seats.')+fig('c1a','Utilization by location','% of seats filled',null)+fig('c1b','Utilization by month','% of seats filled','The January surge and fade pattern stays; the gap between lines is the platform effect.')+'</div>'+
   '<div class="finding"><b>Peak is '+pct(B.byPeak['1'].util)+' full, off-peak only '+pct(B.byPeak['0'].util)+'.</b> After: peak '+pct(A.byPeak['1'].util)+', off-peak '+pct(A.byPeak['0'].util)+' (+'+(A.overall.util-B.overall.util).toFixed(1)+' points overall).<small>Insight: '+pct(F.offLoss,0)+' of off-peak sessions lost money before; '+pct(F.offLossA,0)+' do after. Offer off-peak slots to members who were turned away elsewhere.</small></div>'}},
  ch2:{nav:'Cross-location access',n:'Chapter 2',t:'Fewer members turned away',draw:function(){mk('c2a',barCfg(LL,arr(B,'denied'),arr(A,'denied'),num));mk('c2b',lineCfg(MONTHS,marr(B,'denied'),marr(A,'denied'),num))},
-  html:function(){return '<p class="lead">Before, memberships were location-locked: <b>'+num(B.overall.denied)+'</b> requests were turned away while seats sat empty. With one shared membership, <b>'+num(A.crossBooked)+'</b> of them become bookings, limited by seats left.</p>'+LEG+'<div class="figs">'+fig('c2a','Requests turned away by location','count',null)+fig('c2b','Turned away by month','count',null)+'</div>'+
+  html:function(){return '<p class="lead">Before, memberships were location-locked: <b>'+num(B.overall.denied)+'</b> requests were turned away while seats sat empty. With one shared membership, <b>'+num(A.crossBooked)+'</b> of them become bookings, limited by seats left.</p>'+LEG+'<div class="figs">'+fig('c2a','Requests turned away by location','count, 1 Jan to 30 Jun 2026',null)+fig('c2b','Turned away by month','count, Jan to Jun 2026',null)+'</div>'+
   '<div class="finding"><b>Turned-away requests fall '+Math.round((1-A.overall.denied/B.overall.denied)*100)+'%</b> ('+num(B.overall.denied)+' to '+num(A.overall.denied)+').<small>Insight: '+pct(F.denEmpty,0)+' of refused requests were in rooms with at least a quarter of seats empty. Assumption: '+Math.round(D.assumptions.A_XLOC_CONVERT*100)+'% of turned-away requests would book if allowed, and only when a seat is free.</small></div>'}},
  ch4:{nav:'Churn risk',n:'Chapter 3',t:'Churn risk comes down',draw:function(){mk('c4a',lineCfg(MONTHS,marr(B,'churn'),marr(A,'churn'),pct,{min:0}));mk('c4b',barCfg(LL,arr(B,'churn'),arr(A,'churn'),pct))},
   html:function(){return '<p class="lead">The share of attendees showing churn-risk behavior falls from <b>'+pct(B.overall.churn)+'</b> to <b>'+pct(A.overall.churn)+'</b>. Fewer errors mean better experiences, and the churn engine lets staff reach out early.</p>'+LEG+'<div class="figs">'+fig('c4a','Churn-risk share by month','% of attendees','Risk climbs after the January surge in both cases, but starts and ends lower after.')+fig('c4b','Churn-risk share by location','% of attendees',null)+'</div>'+
